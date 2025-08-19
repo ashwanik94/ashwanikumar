@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashwani Kumar - Lead Software Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #cbd5e1; /* slate-300 */
+        }
+        .nav-link.active {
+            color: #22d3ee; /* cyan-400 */
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background-color: #334155; /* slate-700 */
+        }
+        .timeline-item-dot::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 14px;
+            height: 14px;
+            background-color: #0f172a; /* slate-900 */
+            border: 3px solid #22d3ee; /* cyan-400 */
+            border-radius: 50%;
+            z-index: 10;
+        }
+        /* Animation for elements scrolling into view */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .project-card {
+            background-color: #1e293b; /* slate-800 */
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(34, 211, 238, 0.1), 0 4px 6px -2px rgba(34, 211, 238, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="bg-slate-900/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-white hover:text-cyan-400 transition-colors">Ashwani Kumar</a>
+            <div class="hidden md:flex items-center space-x-8 text-lg">
+                <a href="#about" class="nav-link hover:text-cyan-400 transition-colors">About</a>
+                <a href="#experience" class="nav-link hover:text-cyan-400 transition-colors">Experience</a>
+                <a href="#projects" class="nav-link hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#skills" class="nav-link hover:text-cyan-400 transition-colors">Skills</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 pt-24">
+
+        <!-- Home/Hero Section -->
+        <section id="home" class="min-h-screen flex flex-col justify-center items-start text-left py-20">
+            <p class="text-xl text-cyan-400 mb-4 reveal">Hi, my name is</p>
+            <h1 class="text-5xl md:text-7xl font-bold text-white reveal" style="transition-delay: 100ms;">Ashwani Kumar.</h1>
+            <h2 class="text-4xl md:text-6xl font-bold text-slate-400 mt-2 reveal" style="transition-delay: 200ms;">I build high-performance applications.</h2>
+            <p class="mt-8 max-w-3xl text-lg text-slate-400 reveal" style="transition-delay: 300ms;">
+                I'm a Lead Software Engineer with over 10 years of experience specializing in C++, .NET, and Unity. My focus is on architecting and developing scalable, performance-critical systems for backend services and real-time applications.
+            </p>
+            <div class="mt-10 flex items-center space-x-6 reveal" style="transition-delay: 400ms;">
+                <a href="https://www.linkedin.com/in/ashwanik94/" target="_blank" class="text-slate-400 hover:text-cyan-400 transition-colors" aria-label="LinkedIn">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 114.75 6.5 1.75 1.75 0 016.5 8.25zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.96 3.36 3.66z" /></svg>
+                </a>
+                 <a href="https://github.com/ashwanik94" target="_blank" class="text-slate-400 hover:text-cyan-400 transition-colors" aria-label="GitHub">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12.014c0 4.425 2.865 8.169 6.838 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12.014C22 6.477 17.523 2 12 2z" clip-rule="evenodd" /></svg>
+                </a>
+                <a href="mailto:kumarashwani@outlook.com" class="inline-block px-8 py-3 border border-cyan-400 text-cyan-400 rounded-md hover:bg-cyan-400/10 transition-colors">
+                    Get In Touch
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24">
+            <h2 class="text-4xl font-bold text-white text-center mb-12 reveal">About Me</h2>
+            <div class="max-w-4xl mx-auto text-lg text-slate-400 space-y-6 reveal">
+                <p>
+                    As a Lead Software Engineer with a decade of experience, I specialize in architecting and building high-performance, scalable applications. My expertise spans across C++, .NET, and C#, and I have a proven track record in creating solutions for backend systems, real-time applications using Unity, and systems-level programming.
+                </p>
+                <p>
+                    I thrive on tackling complex performance challenges and building robust, cloud-native services on platforms like Azure and AWS. My goal is always to bridge the gap between high-level application features and the low-level systems that power them, ensuring efficiency, stability, and scalability.
+                </p>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-24">
+            <h2 class="text-4xl font-bold text-white text-center mb-20 reveal">Professional Experience</h2>
+            <div class="relative max-w-4xl mx-auto timeline">
+                
+                <!-- Globant -->
+                <div class="mb-12 flex justify-between items-center w-full">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-slate-800 shadow-xl w-8 h-8 rounded-full timeline-item-dot"></div>
+                    <div class="order-1 bg-slate-800 rounded-lg shadow-xl w-5/12 px-6 py-4 reveal">
+                        <p class="text-sm text-cyan-400">July 2022 - Present</p>
+                        <h3 class="font-bold text-white text-xl">Lead Software Engineer</h3>
+                        <p class="font-medium text-slate-400 mb-2">GLOBANT</p>
+                        <p class="text-sm text-slate-400">Led development on a high-performance simulation engine (Football Manager 26), interfacing with the core C++ engine and optimizing C# features in Unity. Designed backend services on Azure for a cloud-native mobile app (Land of Goals).</p>
+                    </div>
+                </div>
+
+                <!-- Junglee Games -->
+                <div class="mb-12 flex justify-between flex-row-reverse items-center w-full">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-slate-800 shadow-xl w-8 h-8 rounded-full timeline-item-dot"></div>
+                    <div class="order-1 bg-slate-800 rounded-lg shadow-xl w-5/12 px-6 py-4 reveal">
+                        <p class="text-sm text-cyan-400">Feb 2020 - May 2022</p>
+                        <h3 class="font-bold text-white text-xl">Software Development Engineer III</h3>
+                        <p class="font-medium text-slate-400 mb-2">Junglee Games</p>
+                        <p class="text-sm text-slate-400">Architected real-time multiplayer services (Junglee Rummy) using C# and .NET. Led client-side development in Unity, optimizing performance by profiling memory, CPU, and network traffic. Contributed to full-stack development on AWS (Carrom Stars).</p>
+                    </div>
+                </div>
+
+                <!-- JetSynthesys -->
+                <div class="mb-12 flex justify-between items-center w-full">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-slate-800 shadow-xl w-8 h-8 rounded-full timeline-item-dot"></div>
+                    <div class="order-1 bg-slate-800 rounded-lg shadow-xl w-5/12 px-6 py-4 reveal">
+                        <p class="text-sm text-cyan-400">Nov 2018 - Feb 2020</p>
+                        <h3 class="font-bold text-white text-xl">Software Engineer</h3>
+                        <p class="font-medium text-slate-400 mb-2">JetSynthesys</p>
+                        <p class="text-sm text-slate-400">Implemented core logic in Unity/C# for a real-time physics simulation (Sachin Saga). Gained experience with an underlying C++ physics engine, contributing to optimizations for mobile platforms.</p>
+                    </div>
+                </div>
+
+                <!-- Kompanions -->
+                <div class="mb-12 flex justify-between flex-row-reverse items-center w-full">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-slate-800 shadow-xl w-8 h-8 rounded-full timeline-item-dot"></div>
+                    <div class="order-1 bg-slate-800 rounded-lg shadow-xl w-5/12 px-6 py-4 reveal">
+                        <p class="text-sm text-cyan-400">Nov 2016 - Nov 2018</p>
+                        <h3 class="font-bold text-white text-xl">Software Developer</h3>
+                        <p class="font-medium text-slate-400 mb-2">Kompanions</p>
+                        <p class="text-sm text-slate-400">Developed a diverse portfolio of interactive applications and games in Unity for mobile and desktop platforms, focusing on educational and AR/VR experiences.</p>
+                    </div>
+                </div>
+
+                <!-- Vimap Services -->
+                <div class="flex justify-between items-center w-full">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-slate-800 shadow-xl w-8 h-8 rounded-full timeline-item-dot"></div>
+                    <div class="order-1 bg-slate-800 rounded-lg shadow-xl w-5/12 px-6 py-4 reveal">
+                        <p class="text-sm text-cyan-400">Dec 2014 - Nov 2016</p>
+                        <h3 class="font-bold text-white text-xl">Jr. Software Developer</h3>
+                        <p class="font-medium text-slate-400 mb-2">Vimap Services</p>
+                        <p class="text-sm text-slate-400">Developed a portfolio of games and applications, building a strong foundation in the full software development lifecycle and native mobile plugin integration.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24">
+            <h2 class="text-4xl font-bold text-white text-center mb-12 reveal">Featured Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+                <!-- Project Card 1: Multiplayer Game Server -->
+                <div class="project-card rounded-lg flex flex-col overflow-hidden reveal">
+                    <img src="https://placehold.co/600x400/0f172a/22d3ee?text=Multiplayer+Server" alt="Multiplayer Server Architecture" class="w-full h-48 object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-white mb-2">Multiplayer Game Server</h3>
+                        <p class="text-slate-400 mb-4 flex-grow">A high-performance, real-time multiplayer game server built from the ground up in C++, featuring a low-level networking layer for state-synchronized communication.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="text-xs font-medium bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded-full">C++</span>
+                            <span class="text-xs font-medium bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded-full">Networking</span>
+                            <span class="text-xs font-medium bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded-full">Backend</span>
+                        </div>
+                        <a href="#" class="mt-6 text-cyan-400 font-semibold inline-block hover:underline">View Project &rarr;</a>
+                    </div>
+                </div>
+                
+                <!-- Project Card 2: Cricket Simulation -->
+                <div class="project-card rounded-lg flex flex-col overflow-hidden reveal">
+                    <img src="https://placehold.co/600x400/0f172a/22d3ee?text=Physics+Simulation" alt="Real-Time Physics Simulation" class="w-full h-48 object-cover">
+                     <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-white mb-2">Real-Time Physics Simulation</h3>
+                        <p class="text-slate-400 mb-4 flex-grow">Developed a performance-critical physics simulation engine using C++ as a core component for the "Sachin Saga - Cricket Championship" mobile game.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="text-xs font-medium bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded-full">C++</span>
+                            <span class="text-xs font-medium bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded-full">Unity</span>
+                             <span class="text-xs font-medium bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded-full">Mobile</span>
+                            <span class="text-xs font-medium bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded-full">Physics</span>
+                        </div>
+                        <a href="#" class="mt-6 text-cyan-400 font-semibold inline-block hover:underline">View Project &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Project Card 3: Cloud Backend Service -->
+                <div class="project-card rounded-lg flex flex-col overflow-hidden reveal">
+                    <img src="https://placehold.co/600x400/0f172a/22d3ee?text=Cloud+Backend" alt="Cloud Backend Service" class="w-full h-48 object-cover">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-white mb-2">Cloud-Native Backend Service</h3>
+                        <p class="text-slate-400 mb-4 flex-grow">Architected and implemented scalable backend services on Microsoft Azure (PlayFab) for the "Land of Goals" mobile application, handling real-time data, user profiles, and authentication.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="text-xs font-medium bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded-full">C#</span>
+                            <span class="text-xs font-medium bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded-full">.NET</span>
+                            <span class="text-xs font-medium bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded-full">Azure</span>
+                            <span class="text-xs font-medium bg-cyan-400/10 text-cyan-400 px-2 py-1 rounded-full">Backend</span>
+                        </div>
+                        <a href="#" class="mt-6 text-cyan-400 font-semibold inline-block hover:underline">View Project &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24">
+            <h2 class="text-4xl font-bold text-white text-center mb-12 reveal">Technical Skills</h2>
+            <div class="max-w-5xl mx-auto">
+                
+                <div class="mb-10 reveal">
+                    <h3 class="text-2xl font-semibold text-cyan-400 mb-6 text-center">Core Languages & Platforms</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                        <div class="bg-slate-800 p-4 rounded-lg"><p>C#</p></div>
+                        <div class="bg-slate-800 p-4 rounded-lg"><p>.NET</p></div>
+                        <div class="bg-slate-800 p-4 rounded-lg"><p>C++ (STL)</p></div>
+                        <div class="bg-slate-800 p-4 rounded-lg"><p>Unity Engine</p></div>
+                    </div>
+                </div>
+
+                <div class="mb-10 reveal">
+                    <h3 class="text-2xl font-semibold text-cyan-400 mb-6 text-center">Backend & Cloud</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                        <div class="bg-slate-800 p-4 rounded-lg"><p>ASP.NET Core</p></div>
+                        <div class="bg-slate-800 p-4 rounded-lg"><p>REST API Design</p></div>
+                        <div class="bg-slate-800 p-4 rounded-lg"><p>PlayFab (Azure)</p></div>
+                        <div class="bg-slate-800 p-4 rounded-lg"><p>GameSparks (AWS)</p></div>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <h3 class="text-2xl font-semibold text-cyan-400 mb-6 text-center">Systems & Tools</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                        <div class="bg-slate-800 p-4 rounded-lg"><p>Performance Profiling</p></div>
+                        <div class="bg-slate-800 p-4 rounded-lg"><p>Systems Architecture</p></div>
+                        <div class="bg-slate-800 p-4 rounded-lg"><p>Git & Perforce</p></div>
+                        <div class="bg-slate-800 p-4 rounded-lg"><p>Jenkins & Jira</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-800">
+        <div class="container mx-auto px-6 text-center text-slate-500">
+            <p>&copy; 2025 Ashwani Kumar. Designed & Built with Tailwind CSS.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="to-top-button" title="Go To Top" class="hidden fixed bottom-8 right-8 p-3 rounded-full bg-cyan-400/20 text-cyan-400 hover:bg-cyan-400/40 transition-colors z-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+            const toTopButton = document.getElementById('to-top-button');
+
+            // --- Active Nav Link on Scroll ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- Scroll to Top Button Logic ---
+            window.onscroll = function() {
+                if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                    toTopButton.classList.remove('hidden');
+                } else {
+                    toTopButton.classList.add('hidden');
+                }
+            };
+
+            toTopButton.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // --- Reveal elements on scroll ---
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
